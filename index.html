@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mother's Day Puzzle</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Outfit:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="app" class="glass-container">
+        <header>
+            <h1 id="main-title">Mother's Day Puzzle</h1>
+        </header>
+
+        <main id="game-container">
+            <!-- Screen: Menu -->
+            <section id="menu-screen" class="screen active">
+                <div class="explanation">
+                    <p>Welcome to Mother's Day Puzzle!</p>
+                    <p>Complete these 3 challenges to unlock the mystery link:</p>
+                    <ul>
+                        <li><strong>Word:</strong> Wordle-style 6-letter guess.</li>
+                        <li><strong>Country:</strong> Guess the country's distance to France.</li>
+                        <li><strong>Sport:</strong> Guess a sport from by popularity compared to the answer.</li>
+                    </ul>
+                </div>
+                <div class="menu-grid">
+                    <button id="btn-word" class="menu-btn" onclick="game.showScreen('word')">Word<br><span
+                            class="btn-score"></span></button>
+                    <button id="btn-country" class="menu-btn" onclick="game.showScreen('country')">Country<br><span
+                            class="btn-score"></span></button>
+                    <button id="btn-sport" class="menu-btn" onclick="game.showScreen('sport')">Sport<br><span
+                            class="btn-score"></span></button>
+                    <button id="btn-homophone" class="menu-btn locked" onclick="game.showScreen('homophone')"
+                        disabled>Homophone<br><span class="btn-score"></span></button>
+                </div>
+                <div id="final-stats" class="hidden">
+                    <hr>
+                    <h3>Final Stats</h3>
+                    <ul id="stats-list"></ul>
+                    <p id="total-guesses"></p>
+                </div>
+            </section>
+
+            <!-- Screen: Word Game -->
+            <section id="word-screen" class="screen">
+                <div class="game-header">
+                    <button class="back-btn" onclick="game.showScreen('menu')">← Back</button>
+                    <div class="score-pill">Guesses: <span id="word-guesses">0</span></div>
+                </div>
+                <div class="word-grid" id="word-grid">
+                    <!-- Rows will be added here -->
+                </div>
+                <div class="keyboard-container" id="word-keyboard"></div>
+            </section>
+
+            <!-- Screen: Country Game -->
+            <section id="country-screen" class="screen">
+                <div class="game-header">
+                    <button class="back-btn" onclick="game.showScreen('menu')">← Back</button>
+                    <div class="score-pill">Guesses: <span id="country-guesses">0</span></div>
+                </div>
+                <div class="input-area">
+                    <div class="input-wrapper">
+                        <div id="country-input" class="custom-input" placeholder="Type a country..."></div>
+                        <span id="country-tick" class="tick hidden">✔</span>
+                    </div>
+                    <div id="country-suggestions" class="suggestions"></div>
+                    <button id="country-submit" class="submit-btn" disabled onclick="game.submitCountry()">Submit
+                        Guess</button>
+                </div>
+                <div class="guess-history" id="country-history"></div>
+                <div class="keyboard-container" id="country-keyboard"></div>
+            </section>
+
+            <!-- Screen: Sport Game -->
+            <section id="sport-screen" class="screen">
+                <div class="game-header">
+                    <button class="back-btn" onclick="game.showScreen('menu')">← Back</button>
+                    <div class="score-pill">Guesses: <span id="sport-guesses">0</span></div>
+                </div>
+                <div class="input-area">
+                    <div class="input-wrapper">
+                        <div id="sport-input" class="custom-input" placeholder="Type a sport..."></div>
+                        <span id="sport-tick" class="tick hidden">✔</span>
+                    </div>
+                    <div id="sport-suggestions" class="suggestions"></div>
+                    <button id="sport-submit" class="submit-btn" disabled onclick="game.submitSport()">Submit
+                        Guess</button>
+                </div>
+                <div class="guess-history" id="sport-history"></div>
+                <div class="keyboard-container" id="sport-keyboard"></div>
+            </section>
+
+            <!-- Screen: Homophone Game -->
+            <section id="homophone-screen" class="screen">
+                <div class="game-header">
+                    <button class="back-btn" onclick="game.showScreen('menu')">← Back</button>
+                    <div class="score-pill">Guesses: <span id="homophone-guesses">0</span></div>
+                </div>
+                <div class="instructions">
+                    Guess which homophones link the previous 3 answers: <br>
+                    <strong>Praise</strong>, <strong>France</strong>, and <strong>Cricket</strong>.
+                </div>
+                <div class="input-area">
+                    <div class="input-wrapper">
+                        <div id="homophone-input" class="custom-input" placeholder="Your guess..."></div>
+                    </div>
+                    <button id="homophone-submit" class="submit-btn" onclick="game.submitHomophone()">Submit
+                        Guess</button>
+                </div>
+                <div id="homophone-feedback" class="feedback"></div>
+                <div class="keyboard-container" id="homophone-keyboard"></div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

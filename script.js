@@ -179,8 +179,7 @@ const game = {
         if (this.state.completed.word) return;
 
         const rowIdx = this.wordAttempts.length;
-        if (rowIdx >= 6 && this.wordInput.length === 0) return; // Note: Logic allows infinite guesses later? Requirement says "infinite number of guesses". 
-        // My grid is 6 high. Let's make it scroll or just add rows.
+        // Logic allows infinite guesses (grid will scroll)
 
         if (key === 'BACK') {
             this.wordInput = this.wordInput.slice(0, -1);
@@ -253,12 +252,14 @@ const game = {
             const keyBtn = document.querySelector(`#word-keyboard .key[data-key="${guessArr[i]}"]`);
             if (keyBtn) {
                 if (status === 'correct') {
-                    keyBtn.className = 'key correct';
+                    keyBtn.classList.remove('present', 'absent');
+                    keyBtn.classList.add('correct');
                 } else if (status === 'present' && !keyBtn.classList.contains('correct')) {
-                    keyBtn.className = 'key present';
+                    keyBtn.classList.remove('absent');
+                    keyBtn.classList.add('present');
                 } else if (status === 'absent' && !keyBtn.classList.contains('correct') && !keyBtn.classList.contains('present')) {
-                    keyBtn.className = 'key absent';
-                    keyBtn.disabled = true;
+                    keyBtn.classList.add('absent');
+                    // keyBtn.disabled = true; // DO NOT DISABLE KEYS - User reported they become unable to be entered
                 }
             }
         });
